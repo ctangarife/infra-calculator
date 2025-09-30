@@ -1,0 +1,120 @@
+# ELK Infrastructure Project .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project specific
+# Generated files from ELK calculator
+tabla_componentes_elk.md
+resultados_*.json
+ejemplo_elk_results.json
+custom_elk_config.json
+
+# Configuration files with sensitive data
+config_production.json
+config_secrets.json
+*.key
+*.pem
+*.crt
+
+# Logs
+*.log
+logs/
+log/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.backup
+backup/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Ansible
+*.retry
+ansible.cfg.local
+
+# Monitoring data
+prometheus_data/
+grafana_data/
+
+# ELK data (if any)
+elasticsearch_data/
+logstash_data/
+kibana_data/
+
+# Documentation build
+docs/_build/
+site/
+
+# Test results
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node modules (if using any JS tools)
+node_modules/
+
+# Local environment variables
+.env.local
+.env.production.local
+.env.development.local

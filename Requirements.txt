@@ -1,0 +1,409 @@
+# ELK Infrastructure Components Table Generator
+
+## Objetivo
+Generar la tabla de componentes requerida para el Punto 3 del Taller 2 - "Diseño de Infraestructura de Gestión de Logs".
+
+## Formato de Tabla Requerido
+Componente	Subcomponente	S.O.	CPU	RAM	Almacenamiento	Puertos	Función Principal	Ubicación
+
+## Componentes a Incluir
+
+### 1. Capa de Fuentes de Datos
+- **PostgreSQL Server**
+  - Subcomponente: Filebeat Agent
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Base de datos principal y envío de logs
+  - Puertos: 5432 (PostgreSQL), 5044 (Beats)
+  - Ubicación: Capa de Fuentes
+
+- **Apache/Nginx Server**
+  - Subcomponente: Filebeat Agent
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Servidor web y envío de logs de acceso/error
+  - Puertos: 80 (HTTP), 443 (HTTPS), 5044 (Beats)
+  - Ubicación: DMZ
+
+- **Docker Host**
+  - Subcomponente: Filebeat Agent
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Contenedores y envío de logs de aplicaciones
+  - Puertos: 2376 (Docker), 5044 (Beats)
+  - Ubicación: Capa de Fuentes
+
+- **pfSense Firewall**
+  - Subcomponente: Syslog Client
+  - S.O.: FreeBSD (pfSense)
+  - Función: Firewall perimetral y envío de logs de seguridad
+  - Puertos: 514 (Syslog UDP), 6514 (Syslog TCP/TLS)
+  - Ubicación: DMZ/Perímetro
+
+### 2. Capa de Procesamiento
+- **Logstash Server**
+  - Subcomponente: Procesador Principal
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Procesamiento, filtrado y normalización de logs
+  - Puertos: 5044 (Beats), 514 (Syslog), 9200 (Elasticsearch)
+  - Ubicación: Capa de Procesamiento
+
+### 3. Capa de Almacenamiento
+- **Elasticsearch Nodo 1**
+  - Subcomponente: Master Node
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Almacenamiento, indexación y búsqueda (nodo maestro)
+  - Puertos: 9200 (HTTP API), 9300 (Transport)
+  - Ubicación: Capa de Almacenamiento
+
+- **Elasticsearch Nodo 2**
+  - Subcomponente: Data Node
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Almacenamiento, indexación y búsqueda (nodo de datos)
+  - Puertos: 9200 (HTTP API), 9300 (Transport)
+  - Ubicación: Capa de Almacenamiento
+
+- **HAProxy Load Balancer**
+  - Subcomponente: Load Balancer
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Balanceador de carga para Elasticsearch
+  - Puertos: 9200 (Frontend), 8080 (Stats)
+  - Ubicación: Capa de Almacenamiento
+
+### 4. Capa de Visualización
+- **Kibana Server**
+  - Subcomponente: Dashboard Engine
+  - S.O.: Ubuntu 22.04 LTS
+  - Función: Visualización y análisis de logs
+  - Puertos: 5601 (Web UI), 9200 (Elasticsearch)
+  - Ubicación: Capa de Visualización
+
+### 5. Infraestructura de Soporte
+- **NAS/Backup Server**
+  - Subcomponente: Storage Repository
+  - S.O.: Ubuntu 22.04 LTS o NAS OS
+  - Función: Backup de índices y snapshots
+  - Puertos: 2049 (NFS), 22 (SSH/rsync)
+  - Ubicación: Capa de Backup
+
+## Especificaciones Técnicas Base
+
+### Cálculos para 100GB/día, 30 días retención:
+
+**Elasticsearch (por nodo):**
+- CPU: 4-8 cores
+- RAM: 16-32 GB
+- Storage: 1-2 TB SSD
+
+**Logstash:**
+- CPU: 4 cores
+- RAM: 8 GB
+- Storage: 200 GB SSD
+
+**Kibana:**
+- CPU: 2 cores
+- RAM: 4 GB
+- Storage: 100 GB SSD
+
+**Fuentes de Datos:**
+- CPU: 2-4 cores
+- RAM: 4-8 GB
+- Storage: 200-500 GB SSD
+
+**HAProxy:**
+- CPU: 2 cores
+- RAM: 2 GB
+- Storage: 50 GB SSD
+
+**NAS/Backup:**
+- CPU: 4 cores
+- RAM: 8 GB
+- Storage: 5-10 TB HDD
+
+## Instrucciones para Cursor
+
+1. **Crear una tabla markdown** con el formato exacto requerido
+2. **Incluir TODOS los componentes** listados arriba
+3. **Usar las especificaciones técnicas** proporcionadas como base
+4. **Mantener consistencia** en sistemas operativos (Ubuntu 22.04 LTS)
+5. **Verificar puertos** contra la matriz de comunicaciones del borrador
+6. **Usar las ubicaciones** según las capas del diagrama de infraestructura
+
+## Consideraciones Adicionales
+
+- **Alta Disponibilidad**: Los nodos Elasticsearch deben tener especificaciones similares
+- **Escalabilidad**: Las especificaciones pueden ajustarse según el volumen real de logs
+- **Seguridad**: Todos los componentes deben estar en segmentos de red apropiados
+- **Backup**: El NAS debe tener capacidad suficiente para retener snapshots históricos
+
+## Ejemplo de Fila Completa
+| PostgreSQL Server | Filebeat Agent | Ubuntu 22.04 LTS | 4 cores | 8 GB | 500 GB SSD | 5432, 5044 | Base de datos principal y envío de logs | Capa de Fuentes |
+
+## TABLA DE COMPONENTES ELK - ESPECIFICACIONES ACTUALIZADAS
+*Generado automáticamente usando calculadora ELK refactorizada*
+*Escenario: 100GB/día, 30 días retención, Alta Disponibilidad*
+
+| Componente | Subcomponente | S.O. | CPU | RAM | Almacenamiento | Puertos | Función Principal | Ubicación |
+
+### CAPA DE FUENTES DE DATOS
+
+| PostgreSQL Server | Filebeat Agent | Ubuntu 22.04 LTS | 4 cores | 8 GB | 500 GB SSD | 5432, 5044 | Base de datos principal y envío de logs | Capa de Fuentes |
+| Apache/Nginx Server | Filebeat Agent | Ubuntu 22.04 LTS | 4 cores | 8 GB | 500 GB SSD | 80, 443, 5044 | Servidor web y envío de logs de acceso/error | DMZ |
+| Docker Host | Filebeat Agent | Ubuntu 22.04 LTS | 4 cores | 8 GB | 500 GB SSD | 2376, 5044 | Contenedores y envío de logs de aplicaciones | Capa de Fuentes |
+| pfSense Firewall | Syslog Client | FreeBSD (pfSense) | 2 cores | 4 GB | 100 GB SSD | 514, 6514 | Firewall perimetral y envío de logs de seguridad | DMZ/Perímetro |
+
+### CAPA DE PROCESAMIENTO
+
+| Logstash Server 1 | Procesador Principal | Ubuntu 22.04 LTS | 3 cores | 6 GB | 300 GB SSD | 5044, 514, 9200 | Procesamiento, filtrado y normalización de logs | Capa de Procesamiento |
+| Logstash Server 2 | Procesador Secundario | Ubuntu 22.04 LTS | 3 cores | 6 GB | 300 GB SSD | 5044, 514, 9200 | Procesamiento, filtrado y normalización de logs | Capa de Procesamiento |
+| HAProxy Logstash | Load Balancer | Ubuntu 22.04 LTS | 2 cores | 2 GB | 100 GB SSD | 5044, 8080 | Balanceador de carga para Logstash | Capa de Procesamiento |
+
+### CAPA DE ALMACENAMIENTO
+
+| Elasticsearch Nodo 1 | Master Node | Ubuntu 22.04 LTS | 2 cores | 62 GB | 1,440 GB SSD | 9200, 9300 | Almacenamiento, indexación y búsqueda (nodo maestro) | Capa de Almacenamiento |
+| Elasticsearch Nodo 2 | Data Node | Ubuntu 22.04 LTS | 2 cores | 62 GB | 1,440 GB SSD | 9200, 9300 | Almacenamiento, indexación y búsqueda (nodo de datos) | Capa de Almacenamiento |
+| Elasticsearch Nodo 3 | Data Node | Ubuntu 22.04 LTS | 2 cores | 62 GB | 1,440 GB SSD | 9200, 9300 | Almacenamiento, indexación y búsqueda (nodo de datos) | Capa de Almacenamiento |
+| HAProxy Elasticsearch | Load Balancer | Ubuntu 22.04 LTS | 4 cores | 4 GB | 200 GB SSD | 9200, 8080 | Balanceador de carga para Elasticsearch | Capa de Almacenamiento |
+
+### CAPA DE VISUALIZACIÓN
+
+| Kibana Server 1 | Dashboard Engine | Ubuntu 22.04 LTS | 2 cores | 4 GB | 200 GB SSD | 5601, 9200 | Visualización y análisis de logs | Capa de Visualización |
+| Kibana Server 2 | Dashboard Engine | Ubuntu 22.04 LTS | 2 cores | 4 GB | 200 GB SSD | 5601, 9200 | Visualización y análisis de logs | Capa de Visualización |
+| HAProxy Kibana | Load Balancer | Ubuntu 22.04 LTS | 2 cores | 2 GB | 100 GB SSD | 5601, 8080 | Balanceador de carga para Kibana | Capa de Visualización |
+
+### INFRAESTRUCTURA DE SOPORTE
+
+| NAS/Backup Server | Storage Repository | Ubuntu 22.04 LTS | 4 cores | 8 GB | 10 TB HDD | 2049, 22 | Backup de índices y snapshots | Capa de Backup |
+| Monitoring Server | Prometheus/Grafana | Ubuntu 22.04 LTS | 4 cores | 8 GB | 1 TB SSD | 9090, 3000, 9100 | Monitoreo de infraestructura y alertas | Capa de Gestión |
+| Configuration Server | Ansible/Terraform | Ubuntu 22.04 LTS | 2 cores | 4 GB | 200 GB SSD | 22, 8080 | Gestión de configuración y automatización | Capa de Gestión |
+| Redis Cache | Session Store | Ubuntu 22.04 LTS | 2 cores | 4 GB | 100 GB SSD | 6379 | Cache de sesiones y consultas | Capa de Almacenamiento |
+
+### RESUMEN DE RECURSOS TOTALES
+
+| **TOTALES DEL CLUSTER** | | | | | | | | |
+| **RAM Total** | | | | **196 GB** | | | | |
+| **CPU Total** | | | | **11 cores** | | | | |
+| **Storage Total** | | | | **3,600 GB** | | | | |
+| **Instancias Total** | | | | **5** | | | | |
+| **Costo Estimado** | | | | **$3,624.80/mes** | | | | |
+
+### DETALLES DE CÁLCULOS
+
+**Parámetros de Entrada:**
+- Datos diarios: 100 GB
+- Días de retención: 30
+- Eventos/segundo: 1,157 (calculado automáticamente)
+- Usuarios concurrentes: 20
+- Tipo de datos: Logs
+
+**Especificaciones Calculadas:**
+- **Elasticsearch**: 3 nodos, 2 cores/nodo, 62 GB RAM/nodo, 1.44 TB storage/nodo
+- **Logstash**: 1 instancia, 3 cores, 6 GB RAM, 300 GB storage
+- **Kibana**: 1 instancia, 2 cores, 4 GB RAM, 200 GB storage
+- **Total**: 196 GB RAM, 11 cores CPU, 3.6 TB storage
+
+
+## Validación
+- Verificar que todos los puertos coincidan con la matriz de comunicaciones
+- Confirmar que las especificaciones sean coherentes con el volumen de datos
+- Asegurar que las ubicaciones correspondan al diagrama de infraestructura
+
+## Mejoras Propuestas para Arquitectura ELK
+
+### 1. Especificaciones Técnicas Mejoradas
+
+#### Cálculos Precisos con Calculadora ELK (100GB/día, 30 días retención):
+**Elasticsearch Cluster (3 nodos mínimo para HA):**
+- CPU: 6 cores por nodo (escalado automático según volumen)
+- RAM: 24 GB por nodo (heap: 12GB, ratio 2:1)
+- Storage: 1.5 TB SSD por nodo (con overhead y margen de seguridad)
+- Ancho de banda: 150 Mbps por nodo
+- Función: Almacenamiento distribuido con réplicas
+
+**Logstash Cluster (2+ instancias):**
+- CPU: 6 cores por instancia
+- RAM: 10 GB por instancia
+- Storage: 300 GB SSD por instancia
+- Throughput: 8000 eventos/segundo por instancia
+- Función: Procesamiento paralelo y alta disponibilidad
+
+**Kibana Cluster (2+ instancias):**
+- CPU: 4 cores por instancia
+- RAM: 8 GB por instancia
+- Storage: 200 GB SSD por instancia
+- Capacidad: 50 usuarios concurrentes por instancia
+- Función: Visualización con balanceador de carga
+
+### 2. Arquitectura de Alta Disponibilidad
+
+#### Elasticsearch Cluster Mejorado:
+- **3 Nodos Master-Eligible**: Para evitar split-brain
+- **3+ Nodos Data**: Distribución de datos con réplicas
+- **2 Nodos Coordinating**: Balanceo de consultas
+- **Shard Allocation**: Distribución automática de shards
+- **Cluster Health Monitoring**: Endpoints de salud
+
+#### Logstash High Availability:
+- **Load Balancer**: HAProxy para distribución de tráfico
+- **Queue Management**: Persistent queues para durabilidad
+- **Dead Letter Queue**: Manejo de eventos fallidos
+- **Auto-restart**: Supervisión y reinicio automático
+
+#### Kibana Scaling:
+- **Load Balancer**: HAProxy con health checks
+- **Session Management**: Redis para sesiones compartidas
+- **Dashboard Caching**: Cache de dashboards populares
+- **User Management**: Integración con LDAP/AD
+
+### 3. Seguridad y Networking
+
+#### Segmentación de Red:
+- **DMZ**: Apache/Nginx, pfSense (VLAN 10)
+- **Application Layer**: MySQL, Docker Host (VLAN 20)
+- **Processing Layer**: Logstash (VLAN 30)
+- **Storage Layer**: Elasticsearch (VLAN 40)
+- **Presentation Layer**: Kibana (VLAN 50)
+- **Management**: Monitoring, Backup (VLAN 60)
+
+#### Firewall Rules:
+```
+DMZ → Processing: 5044/tcp (Beats), 514/udp (Syslog)
+Application → Processing: 5044/tcp (Beats)
+Processing → Storage: 9200/tcp (Elasticsearch API)
+Presentation → Storage: 9200/tcp (Elasticsearch API)
+Storage → Backup: 2049/tcp (NFS), 22/tcp (SSH)
+```
+
+#### Seguridad:
+- **SSL/TLS**: Certificados para todas las comunicaciones
+- **Authentication**: LDAP/Active Directory integration
+- **Authorization**: RBAC (Role-Based Access Control)
+- **Encryption at Rest**: LUKS para almacenamiento
+- **Network Encryption**: IPSec entre capas
+
+### 4. Gestión y Operaciones
+
+#### Configuration Management:
+- **Ansible Playbooks**: Automatización de despliegue
+- **Docker Compose**: Orquestación de contenedores
+- **Kubernetes**: Opción para orquestación avanzada
+- **Infrastructure as Code**: Terraform para provisioning
+
+#### Backup Strategy:
+- **Snapshot Policy**: Diarios, semanales, mensuales
+- **Cross-Region Replication**: Backup en sitio secundario
+- **Point-in-Time Recovery**: Restauración granular
+- **Backup Validation**: Verificación automática de integridad
+
+#### Disaster Recovery:
+- **RTO**: 4 horas (Recovery Time Objective)
+- **RPO**: 1 hora (Recovery Point Objective)
+- **Failover Automation**: Conmutación automática
+- **Documentation**: Procedimientos detallados
+
+### 5. Monitoreo y Observabilidad
+
+#### Health Monitoring:
+- **Elasticsearch**: Cluster health, node status, shard allocation
+- **Logstash**: Pipeline status, queue depth, processing rate
+- **Kibana**: Service availability, user sessions, performance
+- **System**: CPU, RAM, Disk, Network utilization
+
+#### Metrics Collection:
+- **Prometheus**: Métricas de sistema y aplicación
+- **Grafana**: Dashboards de monitoreo
+- **Alertmanager**: Sistema de alertas
+- **ELK Stack Metrics**: Métricas nativas de Elastic
+
+#### Alerting Rules:
+```
+Critical: Cluster health red, disk space > 90%
+Warning: Node unresponsive, high CPU usage
+Info: Index creation, user login events
+```
+
+### 6. Performance y Escalabilidad
+
+#### Auto-scaling Configuration:
+- **Horizontal Pod Autoscaler**: Para Logstash y Kibana
+- **Cluster Autoscaler**: Para nodos Elasticsearch
+- **Load-based Scaling**: Basado en throughput y latencia
+- **Cost Optimization**: Escalado hacia abajo en horas de bajo uso
+
+#### Performance Tuning:
+- **JVM Settings**: Heap size, GC tuning
+- **Index Templates**: Optimización por tipo de datos
+- **Shard Strategy**: Número óptimo de shards
+- **Query Optimization**: Caché y filtros eficientes
+
+#### Caching Strategy:
+- **Redis Cluster**: Cache de consultas frecuentes
+- **CDN**: Para dashboards estáticos (si hay usuarios remotos)
+- **Browser Cache**: Headers de cache apropiados
+
+### 7. Cumplimiento y Auditoría
+
+#### Retention Policies:
+- **Logs de Aplicación**: 30 días (configurable)
+- **Logs de Sistema**: 90 días
+- **Logs de Seguridad**: 1 año (compliance)
+- **Audit Logs**: 7 años (regulatorio)
+
+#### Data Classification:
+- **PII Data**: Encriptación y acceso restringido
+- **Sensitive Data**: Logs de autenticación y autorización
+- **Public Data**: Logs de acceso web (anonimizados)
+- **Compliance**: SOX, GDPR, PCI-DSS según requerimientos
+
+#### Audit Framework:
+- **Configuration Changes**: Log de todos los cambios
+- **Access Logs**: Quién accede a qué datos
+- **Data Lineage**: Trazabilidad de datos
+- **Compliance Reporting**: Reportes automáticos
+
+### 8. Desarrollo y Testing
+
+#### Staging Environment:
+- **Identical Configuration**: Misma configuración que producción
+- **Data Subset**: Datos de prueba representativos
+- **Performance Testing**: Carga y stress testing
+- **Security Testing**: Penetration testing
+
+#### Deployment Strategy:
+- **Blue-Green Deployment**: Despliegue sin downtime
+- **Canary Releases**: Despliegue gradual
+- **Rollback Procedures**: Procedimientos de reversión
+- **Health Checks**: Validación post-despliegue
+
+#### Testing Framework:
+- **Unit Tests**: Tests de configuración
+- **Integration Tests**: Tests end-to-end
+- **Performance Tests**: Benchmarks automatizados
+- **Security Tests**: Vulnerability scanning
+
+### 9. Documentación y Capacitación
+
+#### Technical Documentation:
+- **Architecture Diagrams**: Diagramas actualizados
+- **Runbooks**: Procedimientos operacionales
+- **Troubleshooting Guides**: Guías de resolución de problemas
+- **API Documentation**: Documentación de APIs
+
+#### Training Materials:
+- **User Guides**: Para administradores de Kibana
+- **Admin Training**: Para administradores del stack
+- **Developer Docs**: Para integración de aplicaciones
+- **Best Practices**: Guías de mejores prácticas
+
+### 10. Costo-Beneficio
+
+#### Estimación de Costos (USD/mes):
+- **Elasticsearch (3 nodos)**: $2,400
+- **Logstash (2 instancias)**: $800
+- **Kibana (2 instancias)**: $400
+- **Storage (10TB)**: $1,000
+- **Network**: $300
+- **Total Estimado**: $4,900/mes
+
+#### ROI Considerations:
+- **Reduced MTTR**: Menor tiempo de resolución de incidentes
+- **Proactive Monitoring**: Detección temprana de problemas
+- **Compliance**: Cumplimiento regulatorio
+- **Operational Efficiency**: Eficiencia operacional mejorada
